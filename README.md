@@ -20,4 +20,8 @@ Landing page do projeto técnico de front-end, com portfólio de exercícios e f
 
 ## Prancheta interativa
 
-A rolagem aproxima os módulos do plano da tela. Na bancada, selecione Catálogo ou Contato e use **Montar protótipo** para acompanhar wireframe, HTML e métricas medidas na sessão. A montagem é uma simulação local, sem IA externa. O modo de movimento reduzido estabiliza os módulos e gera o protótipo imediatamente.
+A rolagem aproxima os módulos do plano da tela. Na bancada, selecione Catálogo ou Contato e use **Construir sistema** para acompanhar wireframe, HTML e métricas medidas na sessão. A montagem é uma simulação local, sem IA externa. O modo de movimento reduzido estabiliza os módulos e gera o protótipo imediatamente.
+
+## Percurso e bancada
+
+As réguas X/Y leem o ponteiro. A rolagem move os portais no eixo Z, com rotação sutil e progresso indicado no mapa de módulos. **Construir sistema** desenha o wireframe, gera o HTML e monta o protótipo real no navegador. O formulário compilado valida localmente. A bancada mostra bytes, elementos e tempo de criação medidos na sessão. Nenhuma IA externa ou backend é necessário. Há arte procedural de reserva e som sintetizado opcional.

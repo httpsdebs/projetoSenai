@@ -20,34 +20,58 @@ form.addEventListener("reset", () => {
   status.textContent = "";
 });
 
-const motion = matchMedia("(prefers-reduced-motion: reduce)");
+const motion = window.studio.motion;
 const modules = [...document.querySelectorAll(".module")];
+const flight = document.querySelector(".flythrough");
+const root = document.documentElement;
 let frame = 0;
-const shown = new Set();
-const observer = new IntersectionObserver(entries => {
-  for (const entry of entries) {
-    if (entry.isIntersecting) shown.add(entry.target);
-    else shown.delete(entry.target);
-  }
-  queueDepth();
-}, { rootMargin:"300px 0px" });
-modules.forEach(module => observer.observe(module));
+let pointer = { x:0, y:0 };
+let shown = 0;
 function queueDepth() {
-  if (frame || motion.matches) return;
-  frame = requestAnimationFrame(() => {
-    frame = 0;
-    const viewport = innerHeight;
-    const positions = [...shown].map(module => {
-      const parent = module.parentElement;
-      const viewportY = parent.getBoundingClientRect().top + module.offsetTop + module.offsetHeight / 2;
-      return { module, depth:-250 * Math.max(0, Math.min(1, (viewportY / viewport - .48) / .72)) };
-    });
-    for (const { module, depth } of positions) module.style.setProperty("--depth", depth.toFixed(1) + "px");
+  if (!frame && !document.hidden) frame = requestAnimationFrame(drawDepth);
+}
+function drawDepth() {
+  frame = 0;
+  const viewport = innerHeight;
+  const rect = flight.getBoundingClientRect();
+  const itinerary = (viewport * .65 - rect.top) / Math.max(1,rect.height - viewport * .3);
+  const progress = Math.round(100 * Math.max(0,Math.min(1,itinerary)));
+  const values = modules.map(module => {
+    const mid = module.getBoundingClientRect().top + module.offsetHeight / 2;
+    const depth = (mid / viewport - .53) * -350;
+    return Math.max(-390,Math.min(44,depth));
   });
+  shown += (progress - shown) * .38;
+  document.querySelector("#depth-progress").value = motion.matches ? progress : shown;
+  document.querySelector("#depth-value").value = "Z " + Math.round(-260 + 2.6 * shown);
+  for (const [i,module] of modules.entries()) {
+    module.style.setProperty("--depth", (motion.matches ? 0 : values[i]) + "px");
+    module.style.setProperty("--pitch", (motion.matches ? 0 : values[i] / -60) + "deg");
+    module.style.setProperty("--yaw", (motion.matches ? 0 : values[i] / 47 * (i % 2 ? 1 : -1)) + "deg");
+  }
+  root.style.setProperty("--pointer-x", pointer.x + "px");
+  root.style.setProperty("--pointer-y", pointer.y + "px");
+  const axis = document.querySelector("#axis-mark");
+  axis.textContent = "X " + Math.round(pointer.x) + " / Y " + Math.round(pointer.y);
+  if (!motion.matches && Math.abs(shown - progress) > .8) queueDepth();
 }
 window.addEventListener("scroll", queueDepth, { passive:true });
 window.addEventListener("resize", queueDepth, { passive:true });
+window.addEventListener("pointermove", event => {
+  if (event.pointerType === "touch") return;
+  pointer = { x:event.clientX, y:event.clientY };
+  if (!motion.matches) queueDepth();
+}, { passive:true });
+window.addEventListener("pointerdown", event => {
+  pointer = { x:event.clientX,y:event.clientY };
+  if (!motion.matches) queueDepth();
+}, { passive:true });
 motion.addEventListener("change", queueDepth);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && frame) { cancelAnimationFrame(frame); frame = 0; }
+  else queueDepth();
+});
+queueDepth();
 
 const components = {
   catalog:["<section>", "  <h2>Catálogo</h2>", "  <article>Produto em destaque</article>", "  <a href=\"./projeto/produtos.html\">Ver produtos</a>", "</section>"],
@@ -61,11 +85,35 @@ const source = document.querySelector("#source");
 const bytes = document.querySelector("#byte-count");
 const nodes = document.querySelector("#node-count");
 const elapsed = document.querySelector("#elapsed");
-const pause = ms => motion.matches ? Promise.resolve() : new Promise(resolve => window.setTimeout(resolve, ms));
+const pause = async ms => {
+  if (motion.matches) return;
+  if (document.hidden) await new Promise(resolve => {
+    function resume() {
+      if (document.hidden) return;
+      document.removeEventListener("visibilitychange", resume);
+      resolve();
+    }
+    document.addEventListener("visibilitychange", resume);
+  });
+  await new Promise(resolve => window.setTimeout(resolve, ms));
+};
+const meter = document.querySelector("#build-progress");
+const compiled = document.querySelector("#compiled-preview");
+const runtime = document.querySelector("#runtime");
+const runtimeStatus = document.querySelector("#runtime-status");
+runtime.addEventListener("submit", event => {
+  event.preventDefault();
+  runtimeStatus.textContent = "Formulário compilado validado localmente.";
+});
+
 trigger.addEventListener("click", async () => {
   if (trigger.getAttribute("aria-disabled") === "true") return;
   trigger.setAttribute("aria-disabled", "true");
   target.disabled = true;
+  meter.value = 0;
+  compiled.hidden = true;
+  runtime.replaceChildren();
+  runtimeStatus.textContent = "";
   wireframe.replaceChildren();
   source.textContent = "";
   bytes.textContent = nodes.textContent = elapsed.textContent = "—";
@@ -78,6 +126,7 @@ trigger.addEventListener("click", async () => {
     wireframe.append(block);
     await pause(95);
   }
+  meter.value = 1;
   buildStatus.textContent = "Gerando o HTML.";
   for (const line of lines) {
     source.append((source.textContent ? "\n" : "") + line);
@@ -87,7 +136,13 @@ trigger.addEventListener("click", async () => {
   const start = performance.now();
   const template = document.createElement("template");
   template.innerHTML = sourceText;
+  meter.value = 2;
   nodes.textContent = template.content.querySelectorAll("*").length;
+  runtime.append(template.content);
+  compiled.hidden = false;
+  if (!motion.matches && !document.hidden) compiled.animate([{opacity:0,translate:"0 12px"},{opacity:1,translate:"0 0"}],{duration:430});
+  meter.value = 3;
+  window.studio.play(5);
   elapsed.textContent = (performance.now() - start).toLocaleString("pt-BR", { maximumFractionDigits:2 }) + " ms";
   buildStatus.textContent = "Montagem concluída. Métricas medidas nesta sessão.";
   target.disabled = false;

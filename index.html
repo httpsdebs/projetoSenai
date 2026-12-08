@@ -6,10 +6,12 @@
   <meta name="description" content="Landing page do projeto técnico de front-end, com portfólio de exercícios e formulário demonstrativo.">
   <title>Zzz Tecnologia</title>
   <link rel="stylesheet" href="./styles.css">
+  <script src="./studio.js" defer></script>
   <script src="./app.js" defer></script>
 </head>
 <body>
-  <header class="top"><div class="wrap nav"><a class="brand" href="./">Zzz Tecnologia</a><nav aria-label="Navegação principal"><a href="#projetos">Módulos</a><a href="#lab">Laboratório</a><a href="#inscricao">Inscrição</a></nav></div></header>
+  <header class="top"><div class="wrap nav"><a class="brand" href="./">Zzz Tecnologia</a><nav aria-label="Navegação principal"><a href="#projetos">Módulos</a><a href="#lab">Laboratório</a><a href="#inscricao">Inscrição</a><button class="audio-switch" id="studio-audio" type="button" aria-pressed="false">Som desligado</button></nav></div></header>
+  <div class="surveying" aria-hidden="true"><div class="ruler-x"></div><div class="ruler-y"></div><span id="axis-mark"></span></div>
   <main class="wrap"><section class="drawing" aria-labelledby="title">
   <div class="drawing-copy"><p class="notation">Projeto acadêmico / SENAI</p>
   <h1 id="title">Zzz<br>Tecnologia</h1><p>Uma vitrine de eletrônicos desenvolvida como exercício de front-end.</p>
@@ -17,21 +19,28 @@
   <div class="drawing-model" aria-hidden="true"><div class="cube face-a"></div><div class="cube face-b"></div><div class="cube face-c"></div><span class="dimension">←────────  01  ────────→</span></div>
 </section>
 <section class="section flythrough" id="projetos" aria-labelledby="modules">
-  <p class="notation">Trilha técnica / Front-end</p><h2 id="modules">Módulos e entregas</h2>
-  <article class="module"><div><p class="notation">01 / HTML · Catálogo</p><h3>Vitrine de produtos</h3><p>Organização de imagens, descrições e preços em um catálogo de eletrônicos.</p><a href="./projeto/produtos.html">Abrir catálogo →</a></div><img src="./projeto/img/cel.jpg" alt="" loading="lazy"></article>
-  <article class="module"><div><p class="notation">02 / CSS · Apresentação</p><h3>Novidades em tecnologia</h3><p>Composição de uma página editorial para a seleção de novidades da Zzz.</p><a href="./projeto/novidades.html">Abrir novidades →</a></div><img src="./projeto/img/s.jpg" alt="" loading="lazy"></article>
-  <article class="module"><div><p class="notation">03 / JavaScript · Validação</p><h3>Formulário de contato</h3><p>Interação com campos, eventos e validação de um formulário.</p><a href="./projeto/fale-conosco.html">Abrir exercício →</a></div><img src="./projeto/img/zzz.jpg" alt="" loading="lazy"></article>
+  <aside class="depth-map" aria-label="Mapa dos módulos">
+    <span class="notation" aria-hidden="true">Eixo Z</span><progress id="depth-progress" value="0" max="100" aria-label="Progresso no percurso"></progress>
+    <a href="#module-01">01 <span>Catálogo</span></a><a href="#module-02">02 <span>Apresentação</span></a><a href="#module-03">03 <span>Validação</span></a>
+    <output id="depth-value" aria-hidden="true">Z −260</output>
+  </aside><p class="notation">Trilha técnica / Front-end</p><h2 id="modules">Módulos e entregas</h2>
+  <article class="module" id="module-01"><div><p class="notation">01 / HTML · Catálogo</p><h3>Vitrine de produtos</h3><p>Organização de imagens, descrições e preços em um catálogo de eletrônicos.</p><a href="./projeto/produtos.html">Abrir catálogo →</a></div><img src="./projeto/img/cel.jpg" alt="" loading="lazy"></article>
+  <article class="module" id="module-02"><div><p class="notation">02 / CSS · Apresentação</p><h3>Novidades em tecnologia</h3><p>Composição de uma página editorial para a seleção de novidades da Zzz.</p><a href="./projeto/novidades.html">Abrir novidades →</a></div><img src="./projeto/img/s.jpg" alt="" loading="lazy"></article>
+  <article class="module" id="module-03"><div><p class="notation">03 / JavaScript · Validação</p><h3>Formulário de contato</h3><p>Interação com campos, eventos e validação de um formulário.</p><a href="./projeto/fale-conosco.html">Abrir exercício →</a></div><img src="./projeto/img/zzz.jpg" alt="" loading="lazy"></article>
 </section>
 <section class="section lab" id="lab" aria-labelledby="lab-title">
   <p class="notation">Bancada / Montagem local</p><h2 id="lab-title">Laboratório de construção</h2>
   <p>Monte um módulo no navegador. A bancada desenha a estrutura, gera o HTML e mede a montagem nesta sessão.</p>
-  <div class="lab-controls"><label for="target">Protótipo</label><select id="target"><option value="catalog">Catálogo</option><option value="contact">Contato</option></select><button type="button" id="build">Montar protótipo</button></div>
-  <p id="build-status" role="status">Aguardando montagem.</p>
+  <div class="lab-controls"><label for="target">Protótipo</label><select id="target"><option value="catalog">Catálogo</option><option value="contact">Contato</option></select><button type="button" id="build">Construir sistema</button></div>
+  <meter id="build-progress" min="0" max="3" value="0" aria-label="Etapa da construção"></meter><p id="build-status" role="status">Aguardando montagem.</p>
   <div class="console">
     <section class="workstation"><h3>01 / Wireframe</h3><div id="wireframe" aria-hidden="true"></div></section>
     <section class="workstation"><h3>02 / Código</h3><pre id="source" tabindex="0"></pre></section>
     <section class="workstation"><h3>03 / Métricas</h3><dl class="metrics"><dt>Elementos</dt><dd id="node-count">—</dd><dt>Bytes do HTML</dt><dd id="byte-count">—</dd><dt>Tempo de geração</dt><dd id="elapsed">—</dd></dl></section>
   </div>
+  <section class="workstation preview-work" id="compiled-preview" hidden aria-labelledby="preview-title">
+    <h3 id="preview-title">Sistema em execução</h3><div id="runtime"></div><p id="runtime-status" role="status"></p>
+  </section>
 </section>
 <section id="inscricao" class="section"><h2>Contato e inscrição</h2><div class="panel"><p>Preencha o formulário para simular uma inscrição. Os dados ficam nesta página durante a demonstração.</p><form id="enroll"><div class="controls"><label>Nome<input name="name" required maxlength="100" autocomplete="name"></label><label>E-mail<input type="email" name="email" required maxlength="160" autocomplete="email"></label><label>Projeto de interesse<select name="track" required><option value="">Selecione um projeto</option><option>Vitrine de produtos</option><option>Novidades em tecnologia</option><option>Formulário de contato</option></select></label></div><button type="submit">Simular inscrição</button> <button type="reset" class="secondary">Limpar</button></form><p id="status" role="status"></p></div></section></main>
   <footer><div class="wrap">Projeto acadêmico de front-end · <a href="./projeto/home.html">Versão original</a></div></footer>
