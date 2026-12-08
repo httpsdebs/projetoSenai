@@ -9,8 +9,31 @@
   <script src="./app.js" defer></script>
 </head>
 <body>
-  <header class="top"><div class="wrap nav"><a class="brand" href="./">Zzz Tecnologia</a><nav aria-label="Navegação principal"><a href="#projetos">Projetos</a><a href="#inscricao">Inscrição</a></nav></div></header>
-  <main class="wrap"><section class="hero" aria-labelledby="title"><img src="./projeto/img/s.jpg" alt="" ><p class="kicker">Projeto acadêmico · SENAI</p><h1 id="title">Zzz Tecnologia</h1><p>Uma vitrine de eletrônicos criada como exercício de front-end. Explore as entregas e experimente o formulário de interesse.</p><div><a class="button" href="#projetos">Explorar projetos</a></div></section><section class="section" id="projetos"><h2>Projetos desenvolvidos</h2><div class="grid"><article class="card" ><img src="./projeto/img/cel.jpg" alt="" loading="lazy"><div class="pad"><h3>Vitrine de produtos</h3><p>Explore o catálogo de eletrônicos desenvolvido no projeto.</p><a class="button" href="./projeto/produtos.html">Abrir catálogo</a></div></article><article class="card" ><img src="./projeto/img/s.jpg" alt="" loading="lazy"><div class="pad"><h3>Novidades em tecnologia</h3><p>Veja a seleção de novidades que inspirou a apresentação da Zzz.</p><a class="button" href="./projeto/novidades.html">Ver novidades</a></div></article><article class="card" ><img src="./projeto/img/zzz.jpg" alt="" loading="lazy"><div class="pad"><h3>Formulário de contato</h3><p>Conheça o exercício de interação e validação de formulário.</p><a class="button" href="./projeto/fale-conosco.html">Abrir exercício</a></div></article></div></section><section id="inscricao" class="section"><h2>Contato e inscrição</h2><div class="panel"><p>Preencha o formulário para simular uma inscrição. Os dados ficam nesta página durante a demonstração.</p><form id="enroll"><div class="controls"><label>Nome<input name="name" required maxlength="100" autocomplete="name"></label><label>E-mail<input type="email" name="email" required maxlength="160" autocomplete="email"></label><label>Projeto de interesse<select name="track" required><option value="">Selecione um projeto</option><option>Vitrine de produtos</option><option>Novidades em tecnologia</option><option>Formulário de contato</option></select></label></div><button type="submit">Simular inscrição</button> <button type="reset" class="secondary">Limpar</button></form><p id="status" role="status"></p></div></section></main>
+  <header class="top"><div class="wrap nav"><a class="brand" href="./">Zzz Tecnologia</a><nav aria-label="Navegação principal"><a href="#projetos">Módulos</a><a href="#lab">Laboratório</a><a href="#inscricao">Inscrição</a></nav></div></header>
+  <main class="wrap"><section class="drawing" aria-labelledby="title">
+  <div class="drawing-copy"><p class="notation">Projeto acadêmico / SENAI</p>
+  <h1 id="title">Zzz<br>Tecnologia</h1><p>Uma vitrine de eletrônicos desenvolvida como exercício de front-end.</p>
+  <a href="#projetos">Percorrer módulos ↓</a></div>
+  <div class="drawing-model" aria-hidden="true"><div class="cube face-a"></div><div class="cube face-b"></div><div class="cube face-c"></div><span class="dimension">←────────  01  ────────→</span></div>
+</section>
+<section class="section flythrough" id="projetos" aria-labelledby="modules">
+  <p class="notation">Trilha técnica / Front-end</p><h2 id="modules">Módulos e entregas</h2>
+  <article class="module"><div><p class="notation">01 / HTML · Catálogo</p><h3>Vitrine de produtos</h3><p>Organização de imagens, descrições e preços em um catálogo de eletrônicos.</p><a href="./projeto/produtos.html">Abrir catálogo →</a></div><img src="./projeto/img/cel.jpg" alt="" loading="lazy"></article>
+  <article class="module"><div><p class="notation">02 / CSS · Apresentação</p><h3>Novidades em tecnologia</h3><p>Composição de uma página editorial para a seleção de novidades da Zzz.</p><a href="./projeto/novidades.html">Abrir novidades →</a></div><img src="./projeto/img/s.jpg" alt="" loading="lazy"></article>
+  <article class="module"><div><p class="notation">03 / JavaScript · Validação</p><h3>Formulário de contato</h3><p>Interação com campos, eventos e validação de um formulário.</p><a href="./projeto/fale-conosco.html">Abrir exercício →</a></div><img src="./projeto/img/zzz.jpg" alt="" loading="lazy"></article>
+</section>
+<section class="section lab" id="lab" aria-labelledby="lab-title">
+  <p class="notation">Bancada / Montagem local</p><h2 id="lab-title">Laboratório de construção</h2>
+  <p>Monte um módulo no navegador. A bancada desenha a estrutura, gera o HTML e mede a montagem nesta sessão.</p>
+  <div class="lab-controls"><label for="target">Protótipo</label><select id="target"><option value="catalog">Catálogo</option><option value="contact">Contato</option></select><button type="button" id="build">Montar protótipo</button></div>
+  <p id="build-status" role="status">Aguardando montagem.</p>
+  <div class="console">
+    <section class="workstation"><h3>01 / Wireframe</h3><div id="wireframe" aria-hidden="true"></div></section>
+    <section class="workstation"><h3>02 / Código</h3><pre id="source" tabindex="0"></pre></section>
+    <section class="workstation"><h3>03 / Métricas</h3><dl class="metrics"><dt>Elementos</dt><dd id="node-count">—</dd><dt>Bytes do HTML</dt><dd id="byte-count">—</dd><dt>Tempo de geração</dt><dd id="elapsed">—</dd></dl></section>
+  </div>
+</section>
+<section id="inscricao" class="section"><h2>Contato e inscrição</h2><div class="panel"><p>Preencha o formulário para simular uma inscrição. Os dados ficam nesta página durante a demonstração.</p><form id="enroll"><div class="controls"><label>Nome<input name="name" required maxlength="100" autocomplete="name"></label><label>E-mail<input type="email" name="email" required maxlength="160" autocomplete="email"></label><label>Projeto de interesse<select name="track" required><option value="">Selecione um projeto</option><option>Vitrine de produtos</option><option>Novidades em tecnologia</option><option>Formulário de contato</option></select></label></div><button type="submit">Simular inscrição</button> <button type="reset" class="secondary">Limpar</button></form><p id="status" role="status"></p></div></section></main>
   <footer><div class="wrap">Projeto acadêmico de front-end · <a href="./projeto/home.html">Versão original</a></div></footer>
 </body>
 </html>

@@ -17,3 +17,7 @@ Landing page do projeto técnico de front-end, com portfólio de exercícios e f
 ## Versão original
 
 [Abrir a versão original](./projeto/home.html).
+
+## Prancheta interativa
+
+A rolagem aproxima os módulos do plano da tela. Na bancada, selecione Catálogo ou Contato e use **Montar protótipo** para acompanhar wireframe, HTML e métricas medidas na sessão. A montagem é uma simulação local, sem IA externa. O modo de movimento reduzido estabiliza os módulos e gera o protótipo imediatamente.
