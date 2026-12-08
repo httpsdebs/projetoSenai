@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Landing page do projeto técnico de front-end, com portfólio de exercícios e formulário demonstrativo.">
+  <title>Zzz Tecnologia</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="top"><div class="wrap nav"><a class="brand" href="./">Zzz Tecnologia</a><nav aria-label="Navegação principal"><a href="#projetos">Projetos</a><a href="#inscricao">Inscrição</a></nav></div></header>
+  <main class="wrap"><section class="hero" aria-labelledby="title"><img src="./projeto/img/s.jpg" alt="" ><p class="kicker">Projeto acadêmico · SENAI</p><h1 id="title">Zzz Tecnologia</h1><p>Uma vitrine de eletrônicos criada como exercício de front-end. Explore as entregas e experimente o formulário de interesse.</p><div><a class="button" href="#projetos">Explorar projetos</a></div></section><section class="section" id="projetos"><h2>Projetos desenvolvidos</h2><div class="grid"><article class="card" ><img src="./projeto/img/cel.jpg" alt="" loading="lazy"><div class="pad"><h3>Vitrine de produtos</h3><p>Explore o catálogo de eletrônicos desenvolvido no projeto.</p><a class="button" href="./projeto/produtos.html">Abrir catálogo</a></div></article><article class="card" ><img src="./projeto/img/s.jpg" alt="" loading="lazy"><div class="pad"><h3>Novidades em tecnologia</h3><p>Veja a seleção de novidades que inspirou a apresentação da Zzz.</p><a class="button" href="./projeto/novidades.html">Ver novidades</a></div></article><article class="card" ><img src="./projeto/img/zzz.jpg" alt="" loading="lazy"><div class="pad"><h3>Formulário de contato</h3><p>Conheça o exercício de interação e validação de formulário.</p><a class="button" href="./projeto/fale-conosco.html">Abrir exercício</a></div></article></div></section><section id="inscricao" class="section"><h2>Contato e inscrição</h2><div class="panel"><p>Preencha o formulário para simular uma inscrição. Os dados ficam nesta página durante a demonstração.</p><form id="enroll"><div class="controls"><label>Nome<input name="name" required maxlength="100" autocomplete="name"></label><label>E-mail<input type="email" name="email" required maxlength="160" autocomplete="email"></label><label>Projeto de interesse<select name="track" required><option value="">Selecione um projeto</option><option>Vitrine de produtos</option><option>Novidades em tecnologia</option><option>Formulário de contato</option></select></label></div><button type="submit">Simular inscrição</button> <button type="reset" class="secondary">Limpar</button></form><p id="status" role="status"></p></div></section></main>
+  <footer><div class="wrap">Projeto acadêmico de front-end · <a href="./projeto/home.html">Versão original</a></div></footer>
+</body>
+</html>
