@@ -2,6 +2,10 @@
 
 Landing page acadêmica da Zzz Tecnologia com exercícios e formulário demonstrativo.
 
+## Interação
+
+A entrada monta o desenho técnico em camadas. Role pelos módulos para percorrer a cena em perspectiva e acompanhe a coordenada Z no indicador.
+
 ## O que faz
 
 - Organiza três entregas em cartões.
