@@ -74,3 +74,33 @@ body {background-position:calc(var(--pointer-x) * .018) calc(var(--pointer-y) * 
 .top nav {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;}
 .top nav>* {padding:.75rem .4rem;border:0;border-right:1px solid var(--line);text-align:center;font:500 .74rem 'JetBrains Mono',monospace;}
 @media(max-width:540px) {.top .nav {grid-template-columns:1fr;}.top .brand {border-bottom:1px solid var(--line);}.top nav {grid-template-columns:repeat(2,minmax(0,1fr));}}
+
+/* Draw the blueprint first, then dock its three planes and captions. */
+@media (prefers-reduced-motion:no-preference) {
+  .drawing-model::before {
+    content:""; position:absolute; inset:5%; pointer-events:none;
+    background:linear-gradient(#77bbff42 1px,transparent 1px),
+               linear-gradient(90deg,#77bbff42 1px,transparent 1px);
+    background-size:24px 24px;
+    border:1px dashed #82b9f9;
+    animation:trace-plan 1.8s ease-out both;
+  }
+  .face-a {--from:-40% 40%; --delay:.22s}
+  .face-b {--from:40% 40%; --delay:.44s}
+  .face-c {--from:0 -50%; --delay:.66s}
+  .drawing-copy h1 {--delay:.18s}
+  .drawing-copy p:last-of-type {--delay:.45s}
+  .drawing-copy a,.dimension {--delay:.85s}
+  .drawing-copy > *, .cube, .dimension {
+    animation:dock-plane .62s cubic-bezier(.2,.76,.21,1) var(--delay,0s) backwards;
+  }
+  @keyframes trace-plan {
+    from {clip-path:inset(0 100% 100% 0)}
+    48% {clip-path:inset(0); opacity:1}
+    to {opacity:.25}
+  }
+  @keyframes dock-plane {
+    from {translate:var(--from,0 12px); opacity:0}
+    to {translate:0 0; opacity:1}
+  }
+}

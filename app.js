@@ -37,7 +37,8 @@ function drawDepth() {
   const itinerary = (viewport * .65 - rect.top) / Math.max(1,rect.height - viewport * .3);
   const progress = Math.round(100 * Math.max(0,Math.min(1,itinerary)));
   const values = modules.map(module => {
-    const mid = module.getBoundingClientRect().top + module.offsetHeight / 2;
+    // Measure layout coordinates before projection to avoid feedback from translateZ.
+    const mid = rect.top + module.offsetTop + module.offsetHeight / 2;
     const depth = (mid / viewport - .53) * -350;
     return Math.max(-390,Math.min(44,depth));
   });
